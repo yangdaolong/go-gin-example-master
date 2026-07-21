@@ -62,8 +62,8 @@ func Setup() {
 	db.LogMode(true)
 	db.DB().SetMaxIdleConns(10)
 	db.DB().SetMaxOpenConns(100)
-
-	db.AutoMigrate(&Tag{}, &Article{})
+	// 自动迁移数据库表
+	db.AutoMigrate(&Tag{}, &Article{}, &Auth{})
 
 	db.Callback().Create().Replace("gorm:update_time_stamp", updateTimeStampForCreateCallback)
 	db.Callback().Update().Replace("gorm:update_time_stamp", updateTimeStampForUpdateCallback)
