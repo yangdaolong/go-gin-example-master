@@ -11,11 +11,25 @@ import (
 	"github.com/EDDYCJY/go-gin-example/service/tag_service"
 	"github.com/astaxie/beego/validation"
 	"github.com/gin-gonic/gin"
+	"github.com/tidwall/gjson"
 	"github.com/unknwon/com"
 )
 
-// 获取多个文章标签
+// @Summary 获取多个文章标签
+// @Description 根据名称和状态筛选并分页获取标签列表
+// @Tags 标签
+// @Produce json
+// @Param name query string false "标签名称"
+// @Param state query int false "状态(0或1)"
+// @Param page query int false "页码"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/tags [get]
 func GetTags(c *gin.Context) {
+	claims, _ := c.Get("claims")
+	fmt.Println("claims:", claims.(string))
+	fmt.Println("claims.username:", gjson.Get(claims.(string), "username"))
 	fmt.Println("name:", c.Query("name"))
 	fmt.Println("state:", c.Query("state"))
 	appG := app.Gin{C: c}
@@ -75,7 +89,18 @@ func GetTags(c *gin.Context) {
 
 }
 
-// 新增文章标签
+// @Summary 新增文章标签
+// @Description 创建一个新的文章标签
+// @Tags 标签
+// @Accept multipart/form-data
+// @Produce json
+// @Param name formData string true "标签名称"
+// @Param state formData int false "状态(0或1)" default(0)
+// @Param created_by formData string true "创建人"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/tags [post]
 func AddTag(c *gin.Context) {
 	appG := app.Gin{C: c}
 	name := c.PostForm("name")
@@ -119,7 +144,19 @@ func AddTag(c *gin.Context) {
 	appG.Response(http.StatusOK, e.SUCCESS, nil)
 }
 
-// 修改文章标签
+// @Summary 修改文章标签
+// @Description 更新指定ID的文章标签信息
+// @Tags 标签
+// @Accept multipart/form-data
+// @Produce json
+// @Param id path int true "标签ID"
+// @Param name formData string true "标签名称"
+// @Param state formData int false "状态(0或1)"
+// @Param modified_by formData string true "修改人"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/tags/{id} [put]
 func EditTag(c *gin.Context) {
 	appG := app.Gin{C: c}
 	valid := validation.Validation{}
@@ -172,7 +209,15 @@ func EditTag(c *gin.Context) {
 
 }
 
-// 删除文章标签
+// @Summary 删除文章标签
+// @Description 删除指定ID的文章标签
+// @Tags 标签
+// @Produce json
+// @Param id path int true "标签ID"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/tags/{id} [delete]
 func DeleteTag(c *gin.Context) {
 	appG := app.Gin{C: c}
 	valid := validation.Validation{}

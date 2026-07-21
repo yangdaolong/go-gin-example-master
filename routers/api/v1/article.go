@@ -16,7 +16,15 @@ import (
 	"github.com/unknwon/com"
 )
 
-// 获取单个文章
+// @Summary 获取单个文章
+// @Description 根据文章ID获取文章详情
+// @Tags 文章
+// @Produce json
+// @Param id path int true "文章ID"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/articles/{id} [get]
 func GetArticle(c *gin.Context) {
 	appG := app.Gin{c}
 	id := com.StrTo(c.Param("id")).MustInt()
@@ -72,7 +80,17 @@ func GetArticle(c *gin.Context) {
 	// })
 }
 
-// 获取多个文章
+// @Summary 获取多个文章
+// @Description 根据条件筛选并分页获取文章列表
+// @Tags 文章
+// @Produce json
+// @Param state query int false "状态(0或1)"
+// @Param tag_id query int false "标签ID"
+// @Param page query int false "页码"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/articles [get]
 func GetArticles(c *gin.Context) {
 	appG := app.Gin{c}
 	valid := validation.Validation{}
@@ -121,7 +139,22 @@ func GetArticles(c *gin.Context) {
 	appG.Response(http.StatusOK, e.SUCCESS, data)
 }
 
-// 新增文章
+// @Summary 新增文章
+// @Description 创建一篇新的文章
+// @Tags 文章
+// @Accept multipart/form-data
+// @Produce json
+// @Param tag_id formData int true "标签ID"
+// @Param title formData string true "标题"
+// @Param desc formData string true "简述"
+// @Param content formData string true "内容"
+// @Param cover_image_url formData string true "封面图片URL"
+// @Param created_by formData string true "创建人"
+// @Param state formData int false "状态(0或1)" default(0)
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/articles [post]
 func AddArticle(c *gin.Context) {
 	appG := app.Gin{c}
 	tagId := com.StrTo(c.PostForm("tag_id")).MustInt()
@@ -174,7 +207,23 @@ func AddArticle(c *gin.Context) {
 	appG.Response(http.StatusOK, e.SUCCESS, nil)
 }
 
-// 修改文章
+// @Summary 修改文章
+// @Description 更新指定ID的文章信息
+// @Tags 文章
+// @Accept multipart/form-data
+// @Produce json
+// @Param id path int true "文章ID"
+// @Param tag_id formData int true "标签ID"
+// @Param title formData string true "标题"
+// @Param desc formData string true "简述"
+// @Param content formData string true "内容"
+// @Param cover_image_url formData string true "封面图片URL"
+// @Param modified_by formData string true "修改人"
+// @Param state formData int false "状态(0或1)"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/articles/{id} [put]
 func EditArticle(c *gin.Context) {
 	appG := app.Gin{c}
 	valid := validation.Validation{}
@@ -248,7 +297,15 @@ func EditArticle(c *gin.Context) {
 	appG.Response(http.StatusOK, e.SUCCESS, nil)
 }
 
-// 删除文章
+// @Summary 删除文章
+// @Description 删除指定ID的文章
+// @Tags 文章
+// @Produce json
+// @Param id path int true "文章ID"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/articles/{id} [delete]
 func DeleteArticle(c *gin.Context) {
 	appG := app.Gin{c}
 	valid := validation.Validation{}

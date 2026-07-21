@@ -1,0 +1,409 @@
+basePath: /
+definitions:
+  gin.H:
+    additionalProperties: {}
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a sample gin server.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: go-gin-example API
+  version: "1.0"
+paths:
+  /api/v1/articles:
+    get:
+      description: 根据条件筛选并分页获取文章列表
+      parameters:
+      - description: 状态(0或1)
+        in: query
+        name: state
+        type: integer
+      - description: 标签ID
+        in: query
+        name: tag_id
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 获取多个文章
+      tags:
+      - 文章
+    post:
+      consumes:
+      - multipart/form-data
+      description: 创建一篇新的文章
+      parameters:
+      - description: 标签ID
+        in: formData
+        name: tag_id
+        required: true
+        type: integer
+      - description: 标题
+        in: formData
+        name: title
+        required: true
+        type: string
+      - description: 简述
+        in: formData
+        name: desc
+        required: true
+        type: string
+      - description: 内容
+        in: formData
+        name: content
+        required: true
+        type: string
+      - description: 封面图片URL
+        in: formData
+        name: cover_image_url
+        required: true
+        type: string
+      - description: 创建人
+        in: formData
+        name: created_by
+        required: true
+        type: string
+      - default: 0
+        description: 状态(0或1)
+        in: formData
+        name: state
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 新增文章
+      tags:
+      - 文章
+  /api/v1/articles/{id}:
+    delete:
+      description: 删除指定ID的文章
+      parameters:
+      - description: 文章ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 删除文章
+      tags:
+      - 文章
+    get:
+      description: 根据文章ID获取文章详情
+      parameters:
+      - description: 文章ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 获取单个文章
+      tags:
+      - 文章
+    put:
+      consumes:
+      - multipart/form-data
+      description: 更新指定ID的文章信息
+      parameters:
+      - description: 文章ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 标签ID
+        in: formData
+        name: tag_id
+        required: true
+        type: integer
+      - description: 标题
+        in: formData
+        name: title
+        required: true
+        type: string
+      - description: 简述
+        in: formData
+        name: desc
+        required: true
+        type: string
+      - description: 内容
+        in: formData
+        name: content
+        required: true
+        type: string
+      - description: 封面图片URL
+        in: formData
+        name: cover_image_url
+        required: true
+        type: string
+      - description: 修改人
+        in: formData
+        name: modified_by
+        required: true
+        type: string
+      - description: 状态(0或1)
+        in: formData
+        name: state
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 修改文章
+      tags:
+      - 文章
+  /api/v1/tags:
+    get:
+      description: 根据名称和状态筛选并分页获取标签列表
+      parameters:
+      - description: 标签名称
+        in: query
+        name: name
+        type: string
+      - description: 状态(0或1)
+        in: query
+        name: state
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 获取多个文章标签
+      tags:
+      - 标签
+    post:
+      consumes:
+      - multipart/form-data
+      description: 创建一个新的文章标签
+      parameters:
+      - description: 标签名称
+        in: formData
+        name: name
+        required: true
+        type: string
+      - default: 0
+        description: 状态(0或1)
+        in: formData
+        name: state
+        type: integer
+      - description: 创建人
+        in: formData
+        name: created_by
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 新增文章标签
+      tags:
+      - 标签
+  /api/v1/tags/{id}:
+    delete:
+      description: 删除指定ID的文章标签
+      parameters:
+      - description: 标签ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 删除文章标签
+      tags:
+      - 标签
+    put:
+      consumes:
+      - multipart/form-data
+      description: 更新指定ID的文章标签信息
+      parameters:
+      - description: 标签ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 标签名称
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: 状态(0或1)
+        in: formData
+        name: state
+        type: integer
+      - description: 修改人
+        in: formData
+        name: modified_by
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 修改文章标签
+      tags:
+      - 标签
+  /auth:
+    get:
+      description: 用户登录认证，成功返回JWT Token
+      parameters:
+      - description: 用户名
+        in: query
+        name: username
+        required: true
+        type: string
+      - description: 密码
+        in: query
+        name: password
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: 获取认证Token
+      tags:
+      - 认证
+  /upload:
+    post:
+      consumes:
+      - multipart/form-data
+      description: 上传一张图片到服务器
+      parameters:
+      - description: 图片文件
+        in: formData
+        name: image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: 上传图片
+      tags:
+      - 文件上传
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

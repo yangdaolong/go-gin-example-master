@@ -9,6 +9,7 @@ import (
 	"github.com/EDDYCJY/go-gin-example/models"
 	"github.com/EDDYCJY/go-gin-example/pkg/app"
 	"github.com/EDDYCJY/go-gin-example/pkg/e"
+
 	//"github.com/EDDYCJY/go-gin-example/pkg/logging"
 	"github.com/EDDYCJY/go-gin-example/pkg/util"
 
@@ -21,13 +22,21 @@ type auth struct {
 	Password string `valid:"Required; MaxSize(50)"`
 }
 
+// @Summary 获取认证Token
+// @Description 用户登录认证，成功返回JWT Token
+// @Tags 认证
+// @Produce json
+// @Param username query string true "用户名"
+// @Param password query string true "密码"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Router /auth [get]
 func GetAuth(c *gin.Context) {
 	appG := app.Gin{C: c}
 	valid := validation.Validation{}
 
 	username := c.Query("username")
 	password := c.Query("password")
-
 
 	a := auth{Username: username, Password: password}
 	ok, _ := valid.Valid(&a)
@@ -87,7 +96,7 @@ func GetAuth(c *gin.Context) {
 	}
 
 	appG.Response(http.StatusOK, e.SUCCESS, map[string]string{
-		"token": token,
+		"token": "Bearer " + token,
 	})
 
 }

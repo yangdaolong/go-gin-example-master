@@ -11,6 +11,15 @@ import (
 	"github.com/EDDYCJY/go-gin-example/pkg/upload"
 )
 
+// @Summary 上传图片
+// @Description 上传一张图片到服务器
+// @Tags 文件上传
+// @Accept multipart/form-data
+// @Produce json
+// @Param image formData file true "图片文件"
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Router /upload [post]
 func UploadImage(c *gin.Context) {
 	appG := app.Gin{C: c}
 	file, image, err := c.Request.FormFile("image")

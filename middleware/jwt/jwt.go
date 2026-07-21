@@ -1,6 +1,7 @@
 package jwt
 
 import (
+	"encoding/json"
 	"net/http"
 	"time"
 
@@ -16,17 +17,20 @@ func JWT() gin.HandlerFunc {
 		var data interface{}
 
 		code = e.SUCCESS
-		token := c.Query("token")
+		token := c.GetHeader("Authorization")
 		if token == "" {
 			code = e.INVALID_PARAMS
 		} else {
 			//解析token
-			claims, err := util.ParseToken(token)
+			claims, err := util.ParseToken(token[7:])
+			// fmt.Println("claims:", claims)
 			if err != nil {
 				code = e.ERROR_AUTH_CHECK_TOKEN_FAIL
 			} else if time.Now().Unix() > claims.ExpiresAt { //token过期
 				code = e.ERROR_AUTH_CHECK_TOKEN_TIMEOUT
 			}
+			claimsJson, _ := json.MarshalIndent(claims, "", "  ")
+			c.Set("claims", string(claimsJson)) //将解析后的claims存储在上下文中，以便后续处理器函数使用
 		}
 
 		if code != e.SUCCESS {
