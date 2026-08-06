@@ -11,7 +11,6 @@ import (
 	"github.com/EDDYCJY/go-gin-example/service/tag_service"
 	"github.com/astaxie/beego/validation"
 	"github.com/gin-gonic/gin"
-	"github.com/tidwall/gjson"
 	"github.com/unknwon/com"
 )
 
@@ -27,9 +26,9 @@ import (
 // @Security BearerAuth
 // @Router /api/v1/tags [get]
 func GetTags(c *gin.Context) {
-	claims, _ := c.Get("claims")
-	fmt.Println("claims:", claims.(string))
-	fmt.Println("claims.username:", gjson.Get(claims.(string), "username"))
+	// claims, _ := c.Get("claims")
+	// fmt.Println("claims:", claims.(string))
+	// fmt.Println("claims.username:", gjson.Get(claims.(string), "username"))
 	fmt.Println("name:", c.Query("name"))
 	fmt.Println("state:", c.Query("state"))
 	appG := app.Gin{C: c}
@@ -247,4 +246,28 @@ func DeleteTag(c *gin.Context) {
 	}
 
 	appG.Response(http.StatusOK, e.SUCCESS, nil)
+}
+
+// @Summary 获取所有文章标签
+// @Description 获取所有文章标签
+// @Tags 标签
+// @Produce json
+// @Success 200 {object} gin.H
+// @Failure 500 {object} gin.H
+// @Security BearerAuth
+// @Router /api/v1/tagsall [get]
+func GetAllTags(c *gin.Context) {
+	appG := app.Gin{C: c}
+	tagService := tag_service.Tag{
+		State:    -1,
+		PageNum:  0,
+		PageSize: 100,
+	}
+	tags, err := tagService.GetAll()
+	if err != nil {
+		appG.Response(http.StatusOK, e.ERROR_GET_TAGS_FAIL, nil)
+		return
+	}
+	fmt.Println("tags:", tags)
+	appG.Response(http.StatusOK, e.SUCCESS, tags)
 }

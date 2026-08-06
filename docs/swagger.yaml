@@ -1,21 +1,9 @@
-basePath: /
 definitions:
   gin.H:
     additionalProperties: {}
     type: object
-host: localhost:8080
 info:
-  contact:
-    email: support@swagger.io
-    name: API Support
-    url: http://www.swagger.io/support
-  description: This is a sample gin server.
-  license:
-    name: Apache 2.0
-    url: http://www.apache.org/licenses/LICENSE-2.0.html
-  termsOfService: http://swagger.io/terms/
-  title: go-gin-example API
-  version: "1.0"
+  contact: {}
 paths:
   /api/v1/articles:
     get:
@@ -347,6 +335,25 @@ paths:
       summary: 修改文章标签
       tags:
       - 标签
+  /api/v1/tagsall:
+    get:
+      description: 获取所有文章标签
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: 获取所有文章标签
+      tags:
+      - 标签
   /auth:
     get:
       description: 用户登录认证，成功返回JWT Token
@@ -400,10 +407,4 @@ paths:
       summary: 上传图片
       tags:
       - 文件上传
-securityDefinitions:
-  BearerAuth:
-    description: Type "Bearer" followed by a space and JWT token.
-    in: header
-    name: Authorization
-    type: apiKey
 swagger: "2.0"

@@ -6,7 +6,6 @@ import (
 	"github.com/gin-gonic/gin"
 
 	_ "github.com/EDDYCJY/go-gin-example/docs"
-	"github.com/EDDYCJY/go-gin-example/middleware/jwt"
 	"github.com/EDDYCJY/go-gin-example/pkg/setting"
 	"github.com/EDDYCJY/go-gin-example/pkg/upload"
 	"github.com/EDDYCJY/go-gin-example/routers/api"
@@ -25,9 +24,6 @@ func InitRouter() *gin.Engine {
 
 	gin.SetMode(setting.ServerSetting.RunMode)
 
-	// Swagger
-	r.GET("/docs/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
-
 	// r.GET("/test", func(c *gin.Context) {
 	//     c.JSON(200, gin.H{
 	//         "message": "test",
@@ -40,11 +36,16 @@ func InitRouter() *gin.Engine {
 
 	r.StaticFS("/upload/images", http.Dir(upload.GetImageFullPath()))
 
+	// Swagger 文档访问地址: /docs/index.html
+	r.GET("/docs/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
 	apiv1 := r.Group("/api/v1")
 
-	apiv1.Use(jwt.JWT())
+	// apiv1.Use(jwt.JWT())
 
 	{
+		//获取所有文章标签
+		apiv1.GET("/tagsall", v1.GetAllTags)
 		//获取标签列表
 		apiv1.GET("/tags", v1.GetTags)
 		//新建标签

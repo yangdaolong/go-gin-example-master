@@ -3,6 +3,7 @@ package v1
 import (
 	"net/http"
 
+	"github.com/EDDYCJY/go-gin-example/models"
 	"github.com/EDDYCJY/go-gin-example/pkg/app"
 	"github.com/EDDYCJY/go-gin-example/pkg/e"
 	"github.com/EDDYCJY/go-gin-example/service/article_service"
@@ -179,17 +180,17 @@ func AddArticle(c *gin.Context) {
 		return
 	}
 
-	tagService := tag_service.Tag{ID: tagId}
-	exists, err := tagService.ExistByID()
-	if err != nil {
-		appG.Response(http.StatusOK, e.ERROR_EXIST_TAG_FAIL, nil)
-		return
-	}
+	// tagService := tag_service.Tag{ID: tagId}
+	// exists, err := tagService.ExistByID()
+	// if err != nil {
+	// 	appG.Response(http.StatusOK, e.ERROR_EXIST_TAG_FAIL, nil)
+	// 	return
+	// }
 
-	if !exists {
-		appG.Response(http.StatusOK, e.ERROR_NOT_EXIST_TAG, nil)
-		return
-	}
+	// if !exists {
+	// 	appG.Response(http.StatusOK, e.ERROR_NOT_EXIST_TAG, nil)
+	// 	return
+	// }
 
 	articleService := article_service.Article{
 		TagID:         tagId,
@@ -198,6 +199,10 @@ func AddArticle(c *gin.Context) {
 		Content:       content,
 		CoverImageUrl: coverImageUrl,
 		State:         state,
+		Tag: models.Tag{
+			Name:  "longsao",
+			State: 1,
+		},
 	}
 	if err := articleService.Add(); err != nil {
 		appG.Response(http.StatusOK, e.ERROR_ADD_ARTICLE_FAIL, nil)

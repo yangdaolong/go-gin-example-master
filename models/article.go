@@ -11,9 +11,8 @@ type Article struct {
 
 	//外键
 	//gorm会通过类名+ID 的方式去找到这两个类之间的关联关系
-	TagID int `json:"tag_id" gorm:"index"`
-	Tag   Tag `json:"tag"`
-
+	TagID      int    `json:"tag_id" gorm:"index"`
+	Tag        Tag    `json:"tag"`
 	Title      string `json:"title"`
 	Desc       string `json:"desc"`
 	Content    string `json:"content"`
@@ -42,7 +41,6 @@ func GetArticleTotal(maps interface{}) (int, error) {
 	if err := db.Model(&Article{}).Where(maps).Count(&count).Error; err != nil {
 		return 0, err
 	}
-
 
 	return count, nil
 }
@@ -81,7 +79,11 @@ func EditArticle(id int, data interface{}) error {
 
 func AddArticle(data map[string]interface{}) error {
 	article := Article{
-		TagID:     data["tag_id"].(int),
+		TagID: data["tag_id"].(int),
+		Tag: Tag{
+			Name:  data["tag"].(Tag).Name,
+			State: data["tag"].(Tag).State,
+		},
 		Title:     data["title"].(string),
 		Desc:      data["desc"].(string),
 		Content:   data["content"].(string),
@@ -115,12 +117,9 @@ func (article *Article) BeforeUpdate(scope *gorm.Scope) error {
 	return nil
 }
 
-
-
-//硬删除要使用 Unscoped()，这是 GORM 的约定
+// 硬删除要使用 Unscoped()，这是 GORM 的约定
 func CleanAllArticle() bool {
 	db.Unscoped().Where("deleted_on != ? ", 0).Delete(&Article{})
 
 	return true
 }
-

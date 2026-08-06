@@ -2,11 +2,12 @@ package article_service
 
 import (
 	"encoding/json"
+	"log"
+
 	"github.com/EDDYCJY/go-gin-example/models"
 	"github.com/EDDYCJY/go-gin-example/pkg/gredis"
 	"github.com/EDDYCJY/go-gin-example/pkg/logging"
 	"github.com/EDDYCJY/go-gin-example/service/cache_service"
-	"log"
 )
 
 type Article struct {
@@ -19,6 +20,7 @@ type Article struct {
 	State         int
 	CreatedBy     string
 	ModifiedBy    string
+	Tag           models.Tag
 
 	PageNum  int
 	PageSize int
@@ -33,6 +35,7 @@ func (a *Article) Add() error {
 		"created_by":      a.CreatedBy,
 		"cover_image_url": a.CoverImageUrl,
 		"state":           a.State,
+		"tag":             a.Tag,
 	}
 
 	if err := models.AddArticle(article); err != nil {
